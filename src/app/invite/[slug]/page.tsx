@@ -2,12 +2,9 @@ import type { Metadata } from 'next'
 import { getInvitationBySlug } from '@/lib/data'
 import { BoardingPassInvitation } from '@/components/invitation-boardingpass'
 
-// FORCE 100% DYNAMIC - NO STATIC GENERATION AT ALL
+// FORCE DYNAMIC - NO CACHE
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
-export const fetchCache = 'force-no-store'
-export const runtime = 'nodejs'
-export const dynamicParams = true
 
 interface Props {
   params: Promise<{ slug: string }>
