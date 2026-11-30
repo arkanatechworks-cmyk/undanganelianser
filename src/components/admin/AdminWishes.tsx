@@ -23,8 +23,9 @@ export default function AdminWishes() {
   const fetchWishes = async () => {
     setLoading(true)
     try {
-      const res = await fetch('/api/wishes')
-      setWishes((await res.json()).data || [])
+      const res = await fetch('/api/wishes?slug=elianser-esra')
+      const json = await res.json()
+      setWishes(json.wishes || json.data || [])
     } catch { /* silent */ }
     setLoading(false)
   }
