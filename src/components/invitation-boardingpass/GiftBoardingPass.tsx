@@ -66,8 +66,8 @@ export default function GiftBoardingPass({ data }: GiftBoardingPassProps) {
               key={index}
               className="bg-white rounded-2xl shadow-xl overflow-hidden border-2 border-slate-100 hover:shadow-2xl transition-all duration-300"
             >
-              {/* Card Header - Like Credit Card Top with Bank Logo Background */}
-              <div className={`p-6 relative overflow-hidden text-white min-h-[200px] flex flex-col justify-between`}
+              {/* Card Header - Bank Logo Background ONLY - no text overlay */}
+              <div className="relative overflow-hidden min-h-[160px]"
                 style={{
                   backgroundImage: account.name.toLowerCase().includes('mandiri')
                     ? 'url(/bank/mandiri.jpeg?v=2)'
@@ -76,7 +76,7 @@ export default function GiftBoardingPass({ data }: GiftBoardingPassProps) {
                     : account.name.toLowerCase().includes('dana')
                     ? 'url(/bank/dana.jpeg?v=2)'
                     : 'linear-gradient(135deg, #D4AF37 0%, #AA8C30 100%)',
-                  backgroundSize: 'contain',
+                  backgroundSize: 'cover',
                   backgroundPosition: 'center',
                   backgroundRepeat: 'no-repeat',
                   backgroundColor: account.name.toLowerCase().includes('mandiri')
@@ -87,24 +87,10 @@ export default function GiftBoardingPass({ data }: GiftBoardingPassProps) {
                     ? '#118eea'
                     : '#D4AF37'
                 }}>
-                {/* Dark overlay for better text readability - reduced opacity */}
-                <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/30"></div>
-                
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-3xl">{getBankIcon(account.name)}</span>
-                    <div className="px-3 py-1 bg-white/20 backdrop-blur rounded-full text-xs font-bold">
-                      {account.type === 'ewallet' ? 'E-WALLET' : 'BANK ACCOUNT'}
-                    </div>
-                  </div>
-                  
-                  {/* Account Number hidden - shown on bank card image */}
-                  <div className="mb-4"></div>
-                  
-                  {/* Account Holder Name */}
-                  <div className="space-y-1">
-                    <p className="text-xs opacity-90 uppercase tracking-wide">Account Holder</p>
-                    <p className="font-semibold text-lg drop-shadow-lg">{account.accountName}</p>
+                {/* Badge only - no text that conflicts with card image */}
+                <div className="absolute top-3 right-3">
+                  <div className="px-2 py-1 bg-black/50 backdrop-blur rounded-full text-xs font-bold text-white">
+                    {account.type === 'ewallet' ? 'E-WALLET' : 'BANK ACCOUNT'}
                   </div>
                 </div>
               </div>
@@ -120,13 +106,19 @@ export default function GiftBoardingPass({ data }: GiftBoardingPassProps) {
 
               {/* Card Body */}
               <div className="p-6 space-y-4">
-                {/* Bank Name Badge */}
+                {/* Bank Name + Account Holder */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Wallet className="w-5 h-5 text-slate-600" />
                     <span className="font-bold text-slate-800 text-lg">{account.name}</span>
                   </div>
                   <span className="text-xs text-slate-500 font-mono">ACC-{(index + 1).toString().padStart(3, '0')}</span>
+                </div>
+
+                {/* Account Holder Name - clean, no overlap */}
+                <div className="bg-slate-50 rounded-lg px-4 py-3 border border-slate-200">
+                  <p className="text-xs text-slate-500 uppercase tracking-wide mb-1">Account Holder</p>
+                  <p className="font-semibold text-slate-800">{account.accountName}</p>
                 </div>
 
                 {/* Copy Button */}
