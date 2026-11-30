@@ -13,7 +13,7 @@ export const elianserEsraData: InvitationData = {
       photo: '/prawedd/WhatsApp Image 2026-11-19 at 09.31.35.jpeg',
       father: 'Bapak T. Sihombing',
       mother: 'Ibu R. Br. Pardosi',
-      instagram: '@elianser',
+      instagram: '@elianser_sihombing',
       bio: 'Seorang pria yang percaya bahwa cinta sejati adalah perjalanan yang paling indah.',
     },
     bride: {
