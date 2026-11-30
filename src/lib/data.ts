@@ -99,7 +99,7 @@ export const elianserEsraData: InvitationData = {
     {
       type: 'ewallet',
       name: 'Dana',
-      accountName: 'Esra Putri Udur Parhusip',
+      accountName: 'Elianser Sihombing',
       accountNumber: '085270480776',
     },
   ],
