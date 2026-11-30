@@ -148,10 +148,10 @@ export default function AdminInvitations() {
         <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-[#1A1410]" style={{ fontFamily: 'var(--font-cormorant)', fontStyle: 'italic', fontSize: '1.4rem', fontWeight: 400 }}>
-              Elianser Nero Ginting Suka
+              Elianser Sihombing, S.S.I
             </p>
             <p className="text-[#1A1410]" style={{ fontFamily: 'var(--font-cormorant)', fontStyle: 'italic', fontSize: '1.4rem', fontWeight: 400 }}>
-              & Esra Br. Surbakti
+              & Esra Putri Udur Parhusip, S.Tr.Par
             </p>
           </div>
           <span className="text-[10px] px-2 py-1 font-bold rounded-sm shrink-0"
@@ -164,9 +164,9 @@ export default function AdminInvitations() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
           {[
-            { label: 'Tanggal', value: '15 Juni 2026' },
-            { label: 'Lokasi', value: 'GBKP Rg. Simpang Tuntungan' },
-            { label: 'URL Utama', value: '/invite/Elianser-Esra' },
+            { label: 'Tanggal', value: 'Sabtu, 12 Desember 2026' },
+            { label: 'Lokasi', value: 'Gereja HKBP Resort Khusus Sempurna' },
+            { label: 'URL Utama', value: '/invite/elianser-esra' },
             { label: 'Hashtag', value: '#ElianserEsra2026' },
           ].map(item => (
             <div key={item.label} className="bg-[#F5F0E8] p-2.5 border border-gold/30">
