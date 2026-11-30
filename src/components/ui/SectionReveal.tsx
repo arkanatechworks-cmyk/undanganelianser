@@ -1,7 +1,6 @@
 'use client'
 
-import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useRef, useEffect, useState } from 'react'
 
 interface SectionRevealProps {
   children: React.ReactNode
@@ -17,35 +16,44 @@ export default function SectionReveal({
   direction = 'up',
 }: SectionRevealProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const isInView = useInView(ref, { once: true, margin: '-80px' })
+  const [isVisible, setIsVisible] = useState(false)
+  const [isMounted, setIsMounted] = useState(false)
 
-  const variants = {
-    hidden: {
-      opacity: 0,
-      y: direction === 'up' ? 40 : direction === 'down' ? -40 : 0,
-      x: direction === 'left' ? 40 : direction === 'right' ? -40 : 0,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-    },
+  useEffect(() => {
+    setIsMounted(true)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => setIsVisible(true), delay * 1000)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.1, rootMargin: '-80px' }
+    )
+    if (ref.current) observer.observe(ref.current)
+    return () => observer.disconnect()
+  }, [delay])
+
+  const getTransform = () => {
+    if (!isMounted || isVisible) return 'translate3d(0,0,0)'
+    if (direction === 'up') return 'translate3d(0,40px,0)'
+    if (direction === 'down') return 'translate3d(0,-40px,0)'
+    if (direction === 'left') return 'translate3d(40px,0,0)'
+    if (direction === 'right') return 'translate3d(-40px,0,0)'
+    return 'translate3d(0,0,0)'
   }
 
   return (
-    <motion.div
+    <div
       ref={ref}
       className={className}
-      variants={variants}
-      initial="hidden"
-      animate={isInView ? 'visible' : 'hidden'}
-      transition={{
-        duration: 0.8,
-        delay,
-        ease: [0.25, 0.46, 0.45, 0.94],
+      style={{
+        opacity: !isMounted || isVisible ? 1 : 0,
+        transform: getTransform(),
+        transition: `opacity 0.6s ease ${delay}s, transform 0.6s ease ${delay}s`,
       }}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }
