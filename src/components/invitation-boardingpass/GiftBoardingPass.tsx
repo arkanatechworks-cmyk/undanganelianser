@@ -98,10 +98,8 @@ export default function GiftBoardingPass({ data }: GiftBoardingPassProps) {
                     </div>
                   </div>
                   
-                  {/* Account Number - Credit Card Style */}
-                  <div className="font-mono text-2xl tracking-wider mb-4 font-bold drop-shadow-lg">
-                    {account.accountNumber}
-                  </div>
+                  {/* Account Number hidden - shown on bank card image */}
+                  <div className="mb-4"></div>
                   
                   {/* Account Holder Name */}
                   <div className="space-y-1">
