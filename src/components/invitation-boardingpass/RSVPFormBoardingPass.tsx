@@ -20,10 +20,9 @@ export default function RSVPFormBoardingPass({ guestName = '' }: RSVPBoardingPas
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Validation
     if (!formData.name || !formData.attendance) {
       alert('Mohon isi nama dan status kehadiran');
       return;
@@ -31,7 +30,6 @@ export default function RSVPFormBoardingPass({ guestName = '' }: RSVPBoardingPas
     
     setIsSubmitting(true);
 
-    // Save to localStorage (guaranteed to work)
     const newWish = {
       id: Date.now().toString(),
       name: formData.name,
@@ -40,27 +38,38 @@ export default function RSVPFormBoardingPass({ guestName = '' }: RSVPBoardingPas
       guestCount: parseInt(formData.guestCount),
       createdAt: new Date().toISOString()
     };
-    
+
+    // Save to localStorage as backup
     const wishes = JSON.parse(localStorage.getItem('wedding-wishes') || '[]');
     wishes.unshift(newWish);
     localStorage.setItem('wedding-wishes', JSON.stringify(wishes));
+
+    // Save to database (real-time for all users)
+    try {
+      await fetch('/api/wishes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          message: formData.message || '',
+          attendance: formData.attendance,
+          guestCount: parseInt(formData.guestCount),
+          slug: 'elianser-esra'
+        })
+      });
+    } catch (err) {
+      console.error('API save failed, using localStorage only:', err);
+    }
     
     // Trigger wishes refresh
     window.dispatchEvent(new Event('wishes-updated'));
     
-    // Show success
     setIsSubmitted(true);
     setIsSubmitting(false);
     
-    // Reset form after 3 seconds
     setTimeout(() => {
       setIsSubmitted(false);
-      setFormData({
-        name: guestName,
-        attendance: '',
-        guestCount: '1',
-        message: ''
-      });
+      setFormData({ name: guestName, attendance: '', guestCount: '1', message: '' });
     }, 3000);
   };
 
