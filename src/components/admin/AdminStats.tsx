@@ -37,9 +37,11 @@ export default function AdminStats() {
   const fetchData = async () => {
     setLoading(true)
     try {
-      const [r, w] = await Promise.all([fetch('/api/rsvp'), fetch('/api/wishes')])
-      setRsvps((await r.json()).data || [])
-      setWishes((await w.json()).data || [])
+      const res = await fetch('/api/wishes?slug=elianser-esra')
+      const json = await res.json()
+      const data = json.wishes || json.data || []
+      setRsvps(data)
+      setWishes(data.filter((w: any) => w.message))
     } catch { /* silent */ }
     setLoading(false)
   }

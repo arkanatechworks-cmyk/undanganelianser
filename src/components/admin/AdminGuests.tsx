@@ -25,8 +25,9 @@ export default function AdminGuests() {
   const fetchGuests = async () => {
     setLoading(true)
     try {
-      const res = await fetch('/api/rsvp')
-      setGuests((await res.json()).data || [])
+      const res = await fetch('/api/wishes?slug=elianser-esra')
+      const json = await res.json()
+      setGuests(json.wishes || json.data || [])
     } catch { /* silent */ }
     setLoading(false)
   }
