@@ -68,7 +68,7 @@ export default function AdminAuth() {
             <div className="h-px w-8 bg-[#8A7560]" />
           </div>
           <p className="text-[#3D2E1E] text-xs tracking-[0.3em] uppercase font-medium" style={{ fontFamily: 'var(--font-poppins)' }}>
-            Elianser & Esra — 15 Juni 2026
+            Elianser & Esra — 12 Desember 2026
           </p>
         </div>
 
