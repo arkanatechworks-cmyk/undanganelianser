@@ -23,24 +23,6 @@
       ]
     },
     {
-      "source": "/_next/static/chunks/**",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
-        }
-      ]
-    },
-    {
-      "source": "/_next/static/**.js",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
-        }
-      ]
-    },
-    {
       "source": "/_next/image(.*)",
       "headers": [
         {
