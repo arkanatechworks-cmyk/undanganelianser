@@ -100,7 +100,7 @@ export default function GiftBoardingPass({ data }: GiftBoardingPassProps) {
                   
                   {/* Account Number - Credit Card Style */}
                   <div className="font-mono text-2xl tracking-wider mb-4 font-bold drop-shadow-lg">
-                    {account.accountNumber.match(/.{1,4}/g)?.join(' ') || account.accountNumber}
+                    {account.accountNumber}
                   </div>
                   
                   {/* Account Holder Name */}
