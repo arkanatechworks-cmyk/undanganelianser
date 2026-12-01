@@ -30,7 +30,7 @@ export const elianserEsraData: InvitationData = {
     hashtag: '#ElianserEsra2026',
     venue: {
       name: 'Pemberkatan Pernikahan',
-      address: 'Gereja HKBP Resort Khusus Sempurna',
+      address: 'Gereja HKI Resort Khusus Sempurna',
       city: 'Medan',
       mapsUrl: 'https://maps.app.goo.gl/Xi6JUdxfGY9KEwQ46',
       date: 'Sabtu, 12 Desember 2026',

@@ -24,7 +24,7 @@ export default function AdminAuth() {
     }
   }
 
-  if (authed) return <AdminDashboard />
+  if (authed) return <AdminDashboard onLogout={() => setAuthed(false)} />
 
   return (
     <div

@@ -18,7 +18,7 @@ const navItems = [
   { id: 'wishes', label: 'Ucapan', icon: MessageSquare },
 ]
 
-export default function AdminDashboard() {
+export default function AdminDashboard({ onLogout }: { onLogout?: () => void }) {
   const [activeTab, setActiveTab] = useState('dashboard')
   const [sidebarOpen, setSidebarOpen] = useState(true)
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -79,6 +79,13 @@ export default function AdminDashboard() {
           >
             <Menu size={16} className="shrink-0" />
             {sidebarOpen && <span className="text-xs font-medium">Tutup Sidebar</span>}
+          </button>
+          <button
+            onClick={onLogout}
+            className="w-full flex items-center gap-3 px-3 py-2.5 text-red-400 hover:text-red-300 transition-colors"
+          >
+            <LogOut size={16} className="shrink-0" />
+            {sidebarOpen && <span className="text-xs font-medium">Keluar</span>}
           </button>
         </div>
       </aside>
