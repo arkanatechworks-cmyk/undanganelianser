@@ -26,12 +26,6 @@ const statusLabel: Record<string, string> = {
   tidak_hadir: '✗ Tidak Hadir',
   mungkin: '? Mungkin',
 }
-const statusLabel: Record<string, string> = {
-  hadir: '✓ Hadir',
-  'tidak-hadir': '✗ Tidak Hadir',
-  tidak_hadir: '✗ Tidak Hadir',
-  mungkin: '? Mungkin',
-}
 
 function timeAgo(dateStr: string) {
   const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000)
