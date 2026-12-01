@@ -10,8 +10,9 @@ interface RSVPItem {
   guestCount: number; message?: string; invitationSlug: string; createdAt: string
 }
 
-const statusConfig = {
+const statusConfig: Record<string, { label: string; icon: any; bg: string; text: string; border: string }> = {
   hadir: { label: 'Hadir', icon: CheckCircle, bg: '#dcfce7', text: '#166534', border: '#86efac' },
+  'tidak-hadir': { label: 'Tidak Hadir', icon: XCircle, bg: '#fee2e2', text: '#991b1b', border: '#fca5a5' },
   tidak_hadir: { label: 'Tidak Hadir', icon: XCircle, bg: '#fee2e2', text: '#991b1b', border: '#fca5a5' },
   mungkin: { label: 'Mungkin', icon: HelpCircle, bg: '#fef9c3', text: '#854d0e', border: '#fde047' },
 }
@@ -81,7 +82,7 @@ export default function AdminGuests() {
           {[
             { key: 'all', label: 'Semua' },
             { key: 'hadir', label: 'Hadir' },
-            { key: 'tidak_hadir', label: 'Tidak Hadir' },
+            { key: 'tidak-hadir', label: 'Tidak Hadir' },
             { key: 'mungkin', label: 'Mungkin' },
           ].map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)}
@@ -121,7 +122,7 @@ export default function AdminGuests() {
               </thead>
               <tbody>
                 {filtered.map((guest, i) => {
-                  const s = statusConfig[guest.attendance]
+                  const s = statusConfig[guest.attendance] || statusConfig['hadir']
                   const Icon = s.icon
                   return (
                     <motion.tr key={guest.id}
