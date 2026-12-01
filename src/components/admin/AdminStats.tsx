@@ -14,12 +14,24 @@ interface WishItem {
   id: string; name: string; message: string; invitationSlug: string; createdAt: string
 }
 
-const statusBadge = {
+const statusBadge: Record<string, { bg: string; text: string; border: string }> = {
   hadir: { bg: '#dcfce7', text: '#166534', border: '#86efac' },
+  'tidak-hadir': { bg: '#fee2e2', text: '#991b1b', border: '#fca5a5' },
   tidak_hadir: { bg: '#fee2e2', text: '#991b1b', border: '#fca5a5' },
   mungkin: { bg: '#fef9c3', text: '#854d0e', border: '#fde047' },
 }
-const statusLabel = { hadir: 'Hadir', tidak_hadir: 'Tidak Hadir', mungkin: 'Mungkin' }
+const statusLabel: Record<string, string> = {
+  hadir: '✓ Hadir',
+  'tidak-hadir': '✗ Tidak Hadir',
+  tidak_hadir: '✗ Tidak Hadir',
+  mungkin: '? Mungkin',
+}
+const statusLabel: Record<string, string> = {
+  hadir: '✓ Hadir',
+  'tidak-hadir': '✗ Tidak Hadir',
+  tidak_hadir: '✗ Tidak Hadir',
+  mungkin: '? Mungkin',
+}
 
 function timeAgo(dateStr: string) {
   const diff = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000)
@@ -158,7 +170,7 @@ export default function AdminStats() {
           ) : (
             <div className="space-y-1">
               {rsvps.slice(0, 6).map((rsvp, i) => {
-                const badge = statusBadge[rsvp.attendance]
+                const badge = statusBadge[rsvp.attendance] || { bg: '#f3f4f6', text: '#374151', border: '#d1d5db' }
                 return (
                   <div key={i} className="flex items-center justify-between py-2.5 border-b border-[#EAE4D5] last:border-0">
                     <div className="flex items-center gap-3">
