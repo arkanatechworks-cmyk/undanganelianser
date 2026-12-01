@@ -96,7 +96,7 @@ export default function AdminInvitations() {
   const getLink = (slug: string) => `${baseUrl}/invite/${slug}`
 
   const getWAMsg = (guest: GuestLink) =>
-    `Kepada Yth. ${guest.name},\n\nDengan penuh sukacita kami mengundang Anda untuk hadir dalam pernikahan\n\n✨ Elianser & Esra ✨\n\n📅 Senin, 15 Juni 2026\n📍 GBKP Rg. Simpang Tuntungan, Medan\n\nBuka undangan digital Anda di:\n${getLink(guest.slug)}\n\n#ElianserEsra2026`
+    `Kepada Yth. ${guest.name},\n\nDengan penuh sukacita kami mengundang Anda untuk hadir dalam pernikahan\n\n✨ Elianser Sihombing, S.S.I & Esra Putri Udur Parhusip, S.Tr.Par ✨\n\n📅 Sabtu, 12 Desember 2026\n⛪ Pemberkatan: Gereja HKI Resort Khusus Sempurna (09.00 WIB)\n🎉 Resepsi: WISMA ADAT HKBP CINTA DAMAI (12.00 WIB)\n\nBuka undangan digital Anda di:\n${getLink(guest.slug)}\n\n#ElianserEsra2026`
 
   const exportCSV = () => {
     const rows = guests.map(g => `"${g.name}","${getLink(g.slug)}"`)
@@ -165,7 +165,7 @@ export default function AdminInvitations() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
           {[
             { label: 'Tanggal', value: 'Sabtu, 12 Desember 2026' },
-            { label: 'Lokasi', value: 'Gereja HKBP Resort Khusus Sempurna' },
+            { label: 'Lokasi', value: 'Gereja HKI Resort Khusus Sempurna' },
             { label: 'URL Utama', value: '/invite/elianser-esra' },
             { label: 'Hashtag', value: '#ElianserEsra2026' },
           ].map(item => (
